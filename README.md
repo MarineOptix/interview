@@ -15,7 +15,7 @@
 
 ## Why I built PassMuster
 
-In more than 15 years in marine engineering, including over three years as Second Engineer on tankers, I learned how much context sits behind a short entry on a seafarer’s CV. A line about dry docking can cover months of preparation, discussions with the yard, decisions about scope and responsibility for a team.
+I spent many years working aboard ships. I know how much work can lie behind a single line on a seafarer’s CV. A brief mention of dry docking can represent months of preparation, discussions with the shipyard and decisions about the scope of work and who would do it.
 
 In an English-language interview, a candidate may have less than a minute to explain their part. PassMuster gives them a place to practise that explanation, respond to a superintendent’s follow-up and see which details they left out.
 
@@ -72,7 +72,7 @@ Questions may vary between sessions. Scores provide a starting point for a human
 
 I took PassMuster from an early text-based prototype to a deployed product and built both the individual and company workflows.
 
-- **Product design.** Translated practical experience on oil, product and chemical tankers into preparation scenarios for different ranks and responsibilities.
+- **Product design.** Drew on my experience at sea to design practice scenarios for different ranks and responsibilities.
 - **AI and speech.** Integrated conversational AI, speech recognition and speech synthesis. Designed follow-up behaviour and feedback that candidates can use to revise their answers.
 - **Full-stack engineering.** Built browser interfaces, backend services, access management, reporting and payment integration.
 - **Quality and operations.** Developed automated checks, monitored model usage and estimated operating costs, and added conversion analytics and financial reporting.
