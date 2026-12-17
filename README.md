@@ -6,18 +6,15 @@
 
 | Project | Details |
 |---|---|
-| Creator | Denis Bychkov, marine engineer and independent developer |
 | Brand | [MarineOptix](https://marineoptix.github.io/marineoptix-site/) |
 | Product | [passmuster.net](https://passmuster.net/) |
 | Users | Deck and engine personnel, cadets, crewing agencies, shipowners and ship managers |
 | Format | Browser-based practice, spoken or typed answers, written feedback |
-| Repository | Public product documentation and portfolio case study. The application runs on the website. |
+| Repository | Public product documentation. The application runs on the website. |
 
-## Why I built PassMuster
+## Why rehearse a maritime interview?
 
-I spent many years working aboard ships. I know how much work can lie behind a single line on a seafarer’s CV. A brief mention of dry docking can represent months of preparation, discussions with the shipyard and decisions about the scope of work and who would do it.
-
-In an English-language interview, a candidate may have less than a minute to explain their part. PassMuster gives them a place to practise that explanation, respond to a superintendent’s follow-up and see which details they left out.
+A single line about dry docking on a seafarer’s CV can represent months of planning, negotiations with the yard and coordination across teams. In an interview with a superintendent, a candidate may have just a minute to explain in English what they were responsible for, which decisions they made and how they verified the result. PassMuster lets them practise that account and discover where an interviewer might ask for more detail.
 
 ## How a practice interview works
 
@@ -68,15 +65,17 @@ Questions may vary between sessions. Scores provide a starting point for a human
 
 **[Explore the demo dashboard](https://passmuster.net/crewing/demo)** with three sample vacancies and nine fictional candidates. Select a vacancy, compare results and open an example report without signing in. For an evaluation with your own candidates, [request a company pilot](https://passmuster.net/crewing#contact).
 
-## My role as founder and developer
+## How AI powers a voice interview
 
-I took PassMuster from an early text-based prototype to a deployed product and built both the individual and company workflows.
+PassMuster uses several AI models during a voice rehearsal. They share the work of recognising speech, conducting the interview, voicing questions and writing feedback.
 
-- **Product design.** Drew on my experience at sea to design practice scenarios for different ranks and responsibilities.
-- **AI and speech.** Integrated conversational AI, speech recognition and speech synthesis. Designed follow-up behaviour and feedback that candidates can use to revise their answers.
-- **Full-stack engineering.** Built browser interfaces, backend services, access management, reporting and payment integration.
-- **Quality and operations.** Developed automated checks, monitored model usage and estimated operating costs, and added conversion analytics and financial reporting.
-- **Business development.** Designed the company pilot, public demonstration, vacancy workflow and bilingual product pages.
+1. **Interview planning.** The service uses the candidate’s target rank, vessel type and professional background to prepare an interview plan.
+2. **Speech recognition.** A speech model transcribes the spoken answer. The most recent question and maritime vocabulary give the model context for specialist terms. Typed answers go straight to analysis.
+3. **Adaptive follow-ups.** A language model considers the answer in the context of the question and earlier exchanges. If a candidate describes what the entire engine department did, for example, the interviewer may ask which decision the candidate made personally.
+4. **Voice playback.** As the next line appears on screen, the service prepares the spoken version. If cloud speech synthesis is unavailable, PassMuster can use the browser’s built-in voice.
+5. **Written feedback.** The service brings together the initial answer and its follow-ups for each question. Software calculates scores against defined criteria, and a language model explains the result and suggests how to make the answer more precise.
+
+Candidates can revisit a specific exchange alongside the feedback and use it to prepare a clearer answer for their next rehearsal.
 
 ## Frequently asked questions
 
