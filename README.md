@@ -1,75 +1,103 @@
-# Interview Prompter — MVP (text -> LLM -> text)
+# PassMuster — Maritime Interview Preparation in English
 
-## What this is
-A prototype: the interviewer's question is typed in as text, the backend sends it to
-an LLM (Groq) together with the candidate's resume, and returns a ready-to-say answer
-for a seafarer during a job interview.
+**PassMuster** is a web application for seafarers preparing for job interviews, promotion interviews and ship inspections in English. It runs a practice interview by voice or text, asks follow-up questions and gives the candidate a written review. Crewing agencies and ship managers can also invite candidates to interviews and review results by vacancy.
 
-## Structure
-```
-interview-prompter/
-├── server.js          # Express server, proxy to the Groq API, resume storage
-├── package.json
-├── .env.example       # template for the API key
-├── resume-data.txt    # saved resume text (created at runtime, gitignored)
-└── public/
-    └── index.html     # simple frontend (resume screen + Q&A screen)
-```
+**[Try PassMuster](https://passmuster.net/) · [Explore the company demo](https://passmuster.net/crewing/demo) · [На русском](README.ru.md)**
 
-## Running it
+| Project | Details |
+|---|---|
+| Creator | Denis Bychkov, marine engineer and independent developer |
+| Brand | [MarineOptix](https://marineoptix.github.io/marineoptix-site/) |
+| Product | [passmuster.net](https://passmuster.net/) |
+| Users | Deck and engine personnel, cadets, crewing agencies, shipowners and ship managers |
+| Format | Browser-based practice, spoken or typed answers, written feedback |
+| Repository | Public product documentation and portfolio case study. The application runs on the website. |
 
-1. Install dependencies:
-   ```
-   npm install
-   ```
+## Why I built PassMuster
 
-2. Get a free Groq API key (no card required): https://console.groq.com/keys
+In more than 15 years in marine engineering, including over three years as Second Engineer on tankers, I learned how much context sits behind a short entry on a seafarer’s CV. A line about dry docking can cover months of preparation, discussions with the yard, decisions about scope and responsibility for a team.
 
-3. Copy `.env.example` to `.env` and paste in your key:
-   ```
-   cp .env.example .env
-   ```
-   Open `.env` and replace `your_key_here` with your real key.
+In an English-language interview, a candidate may have less than a minute to explain their part. PassMuster gives them a place to practise that explanation, respond to a superintendent’s follow-up and see which details they left out.
 
-4. Start the server:
-   ```
-   npm start
-   ```
+## How a practice interview works
 
-5. Open in a browser: http://localhost:3000
+1. **Choose a target rank and vessel.** Start with a free trial on the [home page](https://passmuster.net/) or use an access code for a [full rehearsal](https://passmuster.net/rehearsal).
+2. **Describe your experience.** In the full preparation flow, add your sea service, responsibilities and target vacancy. Review any details extracted from your documents before using them.
+3. **Answer in English.** Speak into a microphone or type. The interviewer can ask for clarification or request a concrete example before moving on.
+4. **Review the free preview.** The short trial shows which points were detected and what could be added. A candidate can continue the same session with paid access.
+5. **Read the full report.** After the interview, review individual answers, missed points, possible mistakes, strengths and suggested improvements. Use the report to choose what to practise next.
 
-## How it works
-- On first load, the frontend shows a resume screen. The user pastes their resume once;
-  it's saved on the server (`POST /api/resume`) and persisted to `resume-data.txt`.
-- The frontend sends each question to `/api/answer` — its OWN server, not directly to Groq.
-- The server (`server.js`) builds a system prompt that injects the resume as the only
-  source of biographical/career facts, with hard rules against inventing details not
-  present in the resume, and requests the answer to always be in English.
-- The LLM's answer is returned to the frontend and shown to the seafarer.
+### Example of the learning process
 
-This architecture (frontend -> own backend -> Groq) exists because:
-- storing the API key in client-side code is insecure — anyone opening DevTools could steal it;
-- routing through our own server makes it easy to add logic (grounding, history, streaming,
-  rate limits) without touching the frontend.
+A Second Engineer applying for a Chief Engineer position describes a repair completed during dry dock. The first version of the story focuses on the machinery. During practice, the candidate realises that the account leaves out who approved the additional work, how the cost was communicated and how completion was verified.
 
-## Why Groq instead of Gemini
-Groq runs on specialized hardware (LPUs) and generates responses much faster — this matters
-when a suggestion is needed within seconds, live, during a conversation. Gemini has an edge
-in context size and multimodality, but for this use case, speed matters more.
+The candidate can now rehearse a concise account of their own decisions and the Chief Engineer’s responsibilities. This is an illustrative scenario written for this page.
 
-## Note on language
-Code, comments, the system prompt, and the UI are all in English, so the codebase and
-the product are accessible to non-Russian-speaking contributors and, eventually, to
-users beyond the initial Russian-speaking test group.
+## Preparation tools for seafarers
 
-## Roadmap (see project plan for details)
-1. Build a verified knowledge base of maritime terminology and typical interview Q&A
-   (from real sources, not from the LLM's general "knowledge") and inject it into context
-   the same way the resume is.
-2. Add speech recognition (Web Speech API or Whisper) so the question doesn't need to be
-   typed manually.
-3. Stream the answer token-by-token instead of returning it as one block, for speed.
-4. Improve UX for real interview conditions (discreet screen, fast glance, quiet mode).
-5. Abstract the LLM provider so it's easy to switch from Groq to a paid provider
-   (OpenAI, Claude, etc.) when free-tier quality becomes insufficient.
-6. Wrap the web app into a native Android app (e.g. via Capacitor).
+| Goal | What the candidate can do |
+|---|---|
+| Prepare for a particular rank | Browse [interview questions by rank](https://passmuster.net/#free), read public model answers and adapt the wording to actual sea service. |
+| Prepare for a vacancy | [Build a personal interview plan](https://passmuster.net/plan) from experience and job requirements. Identify missing details before the interview. |
+| Practise maritime English | Record or type answers, handle follow-ups and practise describing technical work to an interviewer. |
+| Prepare for promotion | Rehearse examples of delegation, planning, communication with the office and responsibility for outcomes. |
+| Prepare for an inspection | Use the [inspection rehearsal](https://passmuster.net/inspection) to practise explaining duties and evidence in English. |
+
+Popular starting points include [Second Engineer](https://passmuster.net/positions/second-engineer), [Chief Engineer](https://passmuster.net/positions/chief-engineer) and [Chief Officer](https://passmuster.net/positions/chief-officer). The live site shows which ranks and practice modes are currently available.
+
+## SIRE 2.0 and Port State Control practice
+
+The inspection track gives deck and engine officers a way to rehearse conversations with an inspector. The user selects an available programme, rank and vessel type, answers a series of questions and reviews feedback grouped by subject. The report helps identify areas to revisit with the vessel’s procedures and the responsible officer.
+
+PassMuster is an independent practice tool. It has no affiliation with OCIMF or any inspection authority. It does not certify competence, predict an inspection result or replace the vessel’s safety management system.
+
+## How companies use PassMuster
+
+A crewing manager can use the platform before a live technical interview. A superintendent can then spend more time on topics where the candidate’s experience needs clarification.
+
+| Stage | Company workflow |
+|---|---|
+| Vacancy | Create a vacancy for an available rank in the private company dashboard. |
+| Invitation | Assign an unused single-interview code and copy the invitation for private delivery to the candidate. |
+| Consent | The candidate sees the company name and agrees to share the report before starting. |
+| Review | Follow interview progress and open completed reports. Review the candidate’s answers alongside the feedback. |
+| Comparison | Compare results within a vacancy, filter by vessel or overall score and examine topic-level results. A missing topic is shown separately from a zero score. |
+| Discussion | Export the filtered summary to Excel or use the print view to save a PDF for internal review. |
+
+Questions may vary between sessions. Scores provide a starting point for a human interviewer. Hiring and promotion decisions remain with the employer.
+
+**[Explore the demo dashboard](https://passmuster.net/crewing/demo)** with three sample vacancies and nine fictional candidates. Select a vacancy, compare results and open an example report without signing in. For an evaluation with your own candidates, [request a company pilot](https://passmuster.net/crewing#contact).
+
+## My role as founder and developer
+
+I took PassMuster from an early text-based prototype to a deployed product and built both the individual and company workflows.
+
+- **Product design.** Translated practical experience on oil, product and chemical tankers into preparation scenarios for different ranks and responsibilities.
+- **AI and speech.** Integrated conversational AI, speech recognition and speech synthesis. Designed follow-up behaviour and feedback that candidates can use to revise their answers.
+- **Full-stack engineering.** Built browser interfaces, backend services, access management, reporting and payment integration.
+- **Quality and operations.** Developed automated checks, monitored model usage and estimated operating costs, and added conversion analytics and financial reporting.
+- **Business development.** Designed the company pilot, public demonstration, vacancy workflow and bilingual product pages.
+
+## Frequently asked questions
+
+**Is PassMuster a live interview assistant?**  
+It is designed for rehearsal before an interview. A candidate answers in their own words and receives feedback on their practice session.
+
+**Can I try it without a microphone?**  
+Yes. Type your answers in English. The site also offers written preparation material.
+
+**What is free?**  
+The website offers public rank guides, a short interview trial and a company demo. Check the [live site](https://passmuster.net/) for current packages and availability.
+
+**Can a recruiter see my personal practice session?**  
+A company interview uses a dedicated code and asks for consent to share the report. An individual practice session is separate from that workflow. See the [privacy notice](https://passmuster.net/privacy) for data handling details.
+
+**Can I run the application from this repository?**  
+This repository describes the product. Application source code, private assessment content, prompts, scoring rules and customer records are excluded from this edition.
+
+## Further reading
+
+- [Second Engineer to Chief Engineer promotion preparation](https://passmuster.net/guides/second-engineer-to-chief-engineer)
+- [Oil tanker interview preparation](https://passmuster.net/guides/oil-tanker-interview)
+- [Maritime English interview practice](https://passmuster.net/guides/maritime-english-interview)
+- [Company information](https://passmuster.net/crewing) · [Contact PassMuster](https://passmuster.net/contacts) · [MarineOptix portfolio](https://marineoptix.github.io/marineoptix-site/)
